@@ -11,12 +11,9 @@ import {
 import { ecosystem, enrolmentTotal, impactDetail, org, stats, verticalTotals } from "@/lib/content";
 import { ecosystemLogos, heroPrimary } from "@/lib/assets";
 import { Logo, Photo } from "@/components/media";
+import { pages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "At a glance",
-  description:
-    "How Gram Tarang works: a ministry, a university and an operator, and what that has produced since 2006.",
-};
+export const metadata: Metadata = pages.about;
 
 export default function AboutPage() {
   return (
@@ -49,8 +46,11 @@ export default function AboutPage() {
             <Reveal key={part.name} delay={i * 70}>
               <Card className="h-full">
                 {ecosystemLogos[part.name] && (
-                  <span className="mb-6 flex h-14 items-center">
-                    <Logo img={ecosystemLogos[part.name]} height={44} />
+                  <span className="mb-6 flex min-h-24 items-center">
+                    <Logo
+                      img={ecosystemLogos[part.name]}
+                      height={ecosystemLogos[part.name].h > ecosystemLogos[part.name].w ? 96 : 48}
+                    />
                   </span>
                 )}
                 <p className="eyebrow text-madder">{part.role}</p>
